@@ -167,7 +167,8 @@ gh secret set CWS_PUBLISHER_ID --repo Zortrox/steamchecker
 `bun run screenshots` (after `bun run build`) opens the live humblebundle.com
 bundle, Store and On Sale pages with the built extension and mocked foxslash
 data, marks a few games on each page as owned or wishlisted, and saves
-1280x800 PNGs to `store-assets/screenshots/` (git-ignored). 1280x800 is
+1280x800 PNGs to `store-assets/screenshots/`. The README shows the committed
+copies, so commit new ones when you want the README updated. 1280x800 is
 accepted by all three stores. The pages change daily, so look at the images
 before using them.
 
