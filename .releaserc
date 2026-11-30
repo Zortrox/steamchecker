@@ -97,7 +97,7 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "bun run build && bun run package:source",
+        "prepareCmd": "bun run build && bun run package:unpacked && bun run package:source",
         "successCmd": "echo \"version=${nextRelease.version}\" >> \"$GITHUB_OUTPUT\" && echo \"channel=${nextRelease.channel || 'latest'}\" >> \"$GITHUB_OUTPUT\""
       }
     ],
@@ -109,6 +109,11 @@
             "path": "extension-chrome.zip",
             "label": "Chrome Extension",
             "name": "steamchecker-chrome.zip"
+          },
+          {
+            "path": "extension-chrome-unpacked.zip",
+            "label": "Chrome/Edge/Brave, for Load unpacked",
+            "name": "steamchecker-chrome-unpacked.zip"
           },
           {
             "path": "extension-firefox.zip",

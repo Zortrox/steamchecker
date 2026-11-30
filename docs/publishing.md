@@ -5,8 +5,9 @@ semantic-release:
 
 1. pick the next version and write it to `package.json`;
 2. rebuild with that version (`prepareCmd` in `.releaserc`), producing
-   `extension-chrome.zip`, `extension-firefox.zip` and `extension-source.zip`;
-3. tag `vX.Y.Z` and attach the three zips to a GitHub release.
+   `extension-chrome.zip`, `extension-chrome-unpacked.zip` (fixed dev ID, for
+   Load unpacked), `extension-firefox.zip` and `extension-source.zip`;
+3. tag `vX.Y.Z` and attach the four zips to a GitHub release.
 
 Then `.github/workflows/publish-stores.yml` uploads the release to each store
 and submits it for review:

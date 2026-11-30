@@ -22,6 +22,8 @@ separate Laravel repo at `~/projects/foxslash`.
   live foxslash with the fixed dev ID. Load this one by hand to try sign-in:
   `dist/` is the store build with no `key`, so its unpacked ID is random and
   foxslash refuses the sign-in redirect.
+  `bun run package:unpacked` zips it as `extension-chrome-unpacked.zip`, which
+  each release attaches for people who load the extension by hand.
 - `bun run build:local`: build to `dist-local/` against local foxslash on
   `http://localhost:8003` (Sail). Sign in there with an email/password account
   that has Steam linked; Steam login itself only works on the deployed site.
@@ -68,6 +70,7 @@ Local foxslash runs on Sail at `http://localhost:8003`. Build against it with
 - `docs/publishing.md`: release flow, store upload workflow
   (`.github/workflows/publish-stores.yml`, `scripts/publish-*.ts`) and the
   secrets each store needs.
+- `store-assets/`: store screenshots and promo tiles, also used in the README.
 - `docs/sign-in.md`: sign-in handoff and authenticated API contract, plus the
   redirect URL allowlist.
 

@@ -67,6 +67,7 @@ jobs:
           name: steamchecker-extension
           path: |
             extension-chrome.zip
+            extension-chrome-unpacked.zip
             extension-firefox.zip
             extension-source.zip
 

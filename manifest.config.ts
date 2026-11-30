@@ -25,7 +25,11 @@ export default defineManifest(async (env) => ({
   version: `${major}.${minor}.${patch}.${label}`,
   version_name: version,
 
-  name: env.mode === "production" ? "SteamChecker" : "[INTERNAL] SteamChecker",
+  // The `unpacked` build is released for people who load the zip by hand, so
+  // it keeps the normal name.
+  name: ["production", "unpacked"].includes(env.mode)
+    ? "SteamChecker"
+    : "[INTERNAL] SteamChecker",
 
   ...(env.mode === "production" ? {} : { key: DEV_PUBLIC_KEY }),
 

@@ -33,6 +33,7 @@
     "test:e2e": "bun run build:e2e && playwright test",
     "build:e2e": "vite build --mode e2e --outDir dist-e2e && bun postbuildfixes.ts dist-e2e",
     "build:local": "vite build --mode foxslash-local --outDir dist-local && bun postbuildfixes.ts dist-local",
+    "package:unpacked": "bun run build:unpacked && rm -f extension-chrome-unpacked.zip && (cd dist-unpacked && zip -qr ../extension-chrome-unpacked.zip .)",
     "package:source": "rm -f extension-source.zip && git ls-files -z | xargs -0 zip -q extension-source.zip",
     "publish:chrome": "bun scripts/publish-chrome.ts extension-chrome.zip",
     "publish:edge": "bun scripts/publish-edge.ts extension-chrome.zip",
