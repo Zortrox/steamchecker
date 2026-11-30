@@ -51,6 +51,7 @@ jobs:
       EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
       EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
       EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+      EDGE_CERTIFICATION_NOTES: ${{ secrets.EDGE_CERTIFICATION_NOTES }}
     steps:
       - name: Check store and credentials
         id: gate
@@ -70,10 +71,11 @@ jobs:
           fi
           echo "run=true" >> "$GITHUB_OUTPUT"
 
+      # The publish scripts come from this workflow's commit, not the tag, so a
+      # retry of an older release uses the current scripts. The extension
+      # itself comes from the release zips below.
       - uses: actions/checkout@v5
         if: steps.gate.outputs.run == 'true'
-        with:
-          ref: ${{ inputs.tag }}
 
       - uses: oven-sh/setup-bun@v2
         if: steps.gate.outputs.run == 'true'

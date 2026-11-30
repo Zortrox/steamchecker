@@ -39,3 +39,6 @@ playwright-report
 release-firefox
 web-ext-artifacts
 
+
+# Edge reviewer notes with the test account password (goes in a secret)
+edge-notes.txt

@@ -23,6 +23,14 @@ async function call(url: string, init: RequestInit = {}): Promise<Record<string,
   const response = await fetch(url, { ...init, headers: { ...auth, ...init.headers } });
   const body = await response.text();
   if (!response.ok) {
+    if (body.includes("NOT_UPDATEABLE")) {
+      // The store reviews one version at a time.
+      throw new Error(
+        "The Chrome Web Store is still reviewing the previous version, so it " +
+          "won't take a new upload yet. Once the developer dashboard shows it " +
+          "as published, rerun Publish to stores for this tag with store 'chrome'.",
+      );
+    }
     throw new Error(`${init.method ?? "GET"} ${url}: ${response.status} ${body}`);
   }
   return body ? JSON.parse(body) : {};

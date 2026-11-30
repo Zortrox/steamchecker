@@ -4,8 +4,11 @@
  *
  *   bun scripts/publish-edge.ts extension-chrome.zip
  *
- * Env: EDGE_PRODUCT_ID, EDGE_CLIENT_ID, EDGE_API_KEY, and optionally
- * RELEASE_VERSION for the submission notes. See docs/publishing.md.
+ * Env: EDGE_PRODUCT_ID, EDGE_CLIENT_ID, EDGE_API_KEY. Optional:
+ * EDGE_CERTIFICATION_NOTES (the "Notes for certification" reviewers read,
+ * including the test account; kept in a secret so it stays out of the repo)
+ * and RELEASE_VERSION, which is added to the top of the notes.
+ * See docs/publishing.md.
  * https://learn.microsoft.com/microsoft-edge/extensions/update/api/using-addons-api
  */
 import { requireEnv } from "./publish-env.ts";
@@ -19,7 +22,12 @@ const headers = {
   "X-ClientID": env.EDGE_CLIENT_ID,
 };
 
-type Operation = { status: string; message?: string | null; errors?: unknown };
+type Operation = {
+  status: string;
+  message?: string | null;
+  errorCode?: string | null;
+  errors?: unknown;
+};
 
 /** Start an operation and return its ID from the Location header. */
 async function start(url: string, init: RequestInit): Promise<string> {
@@ -48,6 +56,16 @@ async function wait(url: string): Promise<Operation> {
 
 function check(step: string, operation: Operation) {
   console.log(`${step}:`, JSON.stringify(operation));
+  if (operation.errorCode === "InProgressSubmission") {
+    // Edge reviews one submission at a time. The new package stays in the
+    // draft, so publishing again after the review finishes picks it up.
+    throw new Error(
+      "Edge is still reviewing the previous submission, so this one can't be " +
+        "published yet. The package is uploaded as a draft. Once Partner Center " +
+        "shows the previous version as published, rerun Publish to stores for " +
+        "this tag with store 'edge'.",
+    );
+  }
   if (operation.status !== "Succeeded") {
     throw new Error(`${step} failed: ${operation.message ?? operation.status}`);
   }
@@ -61,9 +79,18 @@ const uploadId = await start(`${base}/draft/package`, {
 });
 check("Upload", await wait(`${base}/draft/package/operations/${uploadId}`));
 
-const notes = process.env.RELEASE_VERSION
-  ? `Release ${process.env.RELEASE_VERSION}`
-  : "New release";
+// Edge asks for certification notes on every submission and may fail ones
+// without them, so send the full reviewer notes when they're configured.
+const notes = [
+  process.env.RELEASE_VERSION ? `Release ${process.env.RELEASE_VERSION}.` : "",
+  process.env.EDGE_CERTIFICATION_NOTES?.trim() ?? "",
+]
+  .filter(Boolean)
+  .join("\n\n")
+  .slice(0, 2000);
+if (!process.env.EDGE_CERTIFICATION_NOTES) {
+  console.warn("EDGE_CERTIFICATION_NOTES is not set; reviewers only get the version number.");
+}
 const publishId = await start(base, {
   method: "POST",
   headers: { "Content-Type": "application/json" },

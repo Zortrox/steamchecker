@@ -28,8 +28,9 @@ the stores.
 ## Retrying or publishing by hand
 
 Actions, **Publish to stores**, **Run workflow**: enter the tag (`v1.2.0`) and
-pick one store or all. Locally, with the same environment variables set and
-the release zips in the repo root:
+pick one store or all. The run uploads that release's zips with the publish
+scripts on `main`, so fixes to the scripts apply to older tags too. Locally,
+with the same environment variables set and the release zips in the repo root:
 
 ```bash
 bun run publish:chrome
@@ -42,6 +43,24 @@ bun run publish:firefox
 ```bash
 bun run publish:edge
 ```
+
+### When a store is still reviewing the last version
+
+Chrome and Edge review one version at a time. If a release goes out while the
+previous version is still in review, that store's publish job fails:
+
+| Store | Error | What happened |
+| --- | --- | --- |
+| Chrome | "still reviewing the previous version" (`NOT_UPDATEABLE`) | Nothing was uploaded. |
+| Edge | "still reviewing the previous submission" (`InProgressSubmission`) | The package was uploaded as a draft but not submitted. |
+
+The other stores still publish. Wait until the store's dashboard shows the
+previous version as published, then rerun **Publish to stores** with the same
+tag and just that store. A store that is already a version behind (because a
+release was skipped this way) catches up with the newest tag; there's no need
+to publish the skipped one.
+
+Firefox doesn't have this problem: AMO queues each version.
 
 ## Secrets
 
@@ -131,6 +150,17 @@ in the README.
 | `EDGE_PRODUCT_ID` | The extension's Product ID (a GUID) |
 | `EDGE_CLIENT_ID` | Publish API client ID |
 | `EDGE_API_KEY` | Publish API key |
+| `EDGE_CERTIFICATION_NOTES` | Optional. The "Notes for certification" sent with every submission: what the extension does, the reviewer test account, how to test, and the permissions. Up to 2,000 characters. |
+
+Edge asks for certification notes on every submission, not just the first,
+and may fail one without them. The workflow sends `Release vX.Y.Z.` followed
+by `EDGE_CERTIFICATION_NOTES`. Keep the notes in the secret rather than the
+repo because they contain the test account's password. Set it from a file so
+the line breaks survive:
+
+```bash
+gh secret set EDGE_CERTIFICATION_NOTES --repo Zortrox/steamchecker < edge-notes.txt
+```
 
 1. **Developer account.** Register for the Microsoft Edge program in
    [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/)
