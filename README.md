@@ -11,7 +11,7 @@ gold, so you can see at a glance whether a bundle is worth it.
 [Chrome Web Store](https://chromewebstore.google.com/detail/steamchecker/eopegaefgepfdedhecfbclehhffiebpk)
 (also works in Brave, Vivaldi and other Chromium browsers) ·
 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/steamchecker/) ·
-Edge Add-ons (coming soon)
+[Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/steamchecker/efmdedldlfclapfibmnjokdfkofjknmc)
 
 ## What it looks like
 

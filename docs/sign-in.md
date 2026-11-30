@@ -80,9 +80,9 @@ slash included) and answers anything else with a plain 400.
 
 | Build | redirect_uri |
 | --- | --- |
-| Chrome, any non-store build (`dev`, `build:local`, `build:e2e`) | `https://ceggehhaldhcfgpgkfjlmppeagigocck.chromiumapp.org/` |
-| Chrome Web Store | `https://<store extension id>.chromiumapp.org/` |
-| Edge Add-ons | `https://<Edge extension id>.chromiumapp.org/` |
+| Chrome, any non-store build (`dev`, `build:local`, `build:e2e`, `build:unpacked` and the release's unpacked zip) | `https://ceggehhaldhcfgpgkfjlmppeagigocck.chromiumapp.org/` |
+| Chrome Web Store (also Brave, Vivaldi and other Chromium browsers) | `https://eopegaefgepfdedhecfbclehhffiebpk.chromiumapp.org/` |
+| Edge Add-ons | `https://efmdedldlfclapfibmnjokdfkofjknmc.chromiumapp.org/` |
 | Firefox, dev and AMO | `https://5eae38a3832e255a62f0aa2e16bf8632bc085ffd.extensions.allizom.org/` (sha1 of `@steamchecker`) |
 
 Non-store builds get a fixed ID from the public `key` in `manifest.config.ts`.

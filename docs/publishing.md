@@ -194,7 +194,7 @@ Each store gives the extension its own ID, and foxslash only redirects sign-in
 to allowlisted URLs (`STEAMCHECKER_REDIRECT_URIS`, see `docs/sign-in.md`). Add
 these before the first store release, or sign-in fails with a 400:
 
-- Chrome: `https://<CWS_EXTENSION_ID>.chromiumapp.org/`
-- Edge: `https://<Edge extension ID>.chromiumapp.org/` (the ID shown on
-  `edge://extensions` after installing from the Edge store, not the product ID)
+- Chrome: `https://eopegaefgepfdedhecfbclehhffiebpk.chromiumapp.org/`
+- Edge: `https://efmdedldlfclapfibmnjokdfkofjknmc.chromiumapp.org/` (the
+  extension ID, not the product ID)
 - Firefox: already listed (fixed by the `@steamchecker` ID)
