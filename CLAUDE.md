@@ -70,7 +70,9 @@ Local foxslash runs on Sail at `http://localhost:8003`. Build against it with
 - `docs/publishing.md`: release flow, store upload workflow
   (`.github/workflows/publish-stores.yml`, `scripts/publish-*.ts`) and the
   secrets each store needs.
-- `store-assets/`: store screenshots and promo tiles, also used in the README.
+- `store-assets/`: store screenshots and promo tiles (also used in the README),
+  and `edge-certification-notes.txt`, the reviewer notes `publish-edge.ts`
+  sends with every Edge submission (test account filled from secrets).
 - `docs/sign-in.md`: sign-in handoff and authenticated API contract, plus the
   redirect URL allowlist.
 

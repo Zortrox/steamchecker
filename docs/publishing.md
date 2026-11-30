@@ -150,16 +150,29 @@ in the README.
 | `EDGE_PRODUCT_ID` | The extension's Product ID (a GUID) |
 | `EDGE_CLIENT_ID` | Publish API client ID |
 | `EDGE_API_KEY` | Publish API key |
-| `EDGE_CERTIFICATION_NOTES` | Optional. The "Notes for certification" sent with every submission: what the extension does, the reviewer test account, how to test, and the permissions. Up to 2,000 characters. |
+| `EDGE_TEST_EMAIL` | Optional. Email of the foxslash reviewer test account |
+| `EDGE_TEST_PASSWORD` | Optional. Its password |
 
 Edge asks for certification notes on every submission, not just the first,
-and may fail one without them. The workflow sends `Release vX.Y.Z.` followed
-by `EDGE_CERTIFICATION_NOTES`. Keep the notes in the secret rather than the
-repo because they contain the test account's password. Set it from a file so
-the line breaks survive:
+and may fail one without them. The notes are in
+`store-assets/edge-certification-notes.txt`: what the extension does, how to
+test it and why it needs each permission. `scripts/publish-edge.ts` adds
+`Release vX.Y.Z.` at the top, fills `{{TEST_EMAIL}}` and `{{TEST_PASSWORD}}`
+from the two secrets, and refuses to submit if the result is over Edge's
+2,000-character limit (`bun run test` checks this too). Edit the text file to
+change what reviewers read.
+
+The test account is a foxslash email/password account linked to a Steam
+account with public game details, a few owned games and a few wishlisted
+ones, so reviewers don't need to sign in to Steam. Set the secrets with (each
+prompts for the value):
 
 ```bash
-gh secret set EDGE_CERTIFICATION_NOTES --repo Zortrox/steamchecker < edge-notes.txt
+gh secret set EDGE_TEST_EMAIL --repo Zortrox/steamchecker
+```
+
+```bash
+gh secret set EDGE_TEST_PASSWORD --repo Zortrox/steamchecker
 ```
 
 1. **Developer account.** Register for the Microsoft Edge program in

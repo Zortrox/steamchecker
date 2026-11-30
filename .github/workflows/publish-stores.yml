@@ -51,7 +51,8 @@ jobs:
       EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
       EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
       EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
-      EDGE_CERTIFICATION_NOTES: ${{ secrets.EDGE_CERTIFICATION_NOTES }}
+      EDGE_TEST_EMAIL: ${{ secrets.EDGE_TEST_EMAIL }}
+      EDGE_TEST_PASSWORD: ${{ secrets.EDGE_TEST_PASSWORD }}
     steps:
       - name: Check store and credentials
         id: gate

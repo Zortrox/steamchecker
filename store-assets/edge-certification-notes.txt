@@ -1,0 +1,20 @@
+SteamChecker marks games on humblebundle.com that the user already owns on Steam (grayed out) or has on their Steam wishlist (gold highlight with a gift badge). It needs a signed-in foxslash.com account with a linked Steam account to show anything.
+
+TEST ACCOUNT (foxslash.com, email sign-in):
+Email: {{TEST_EMAIL}}
+Password: {{TEST_PASSWORD}}
+The linked Steam account owns several games and has items on its wishlist.
+
+STEPS:
+1. Click the SteamChecker toolbar icon, then "Log in".
+2. A foxslash.com sign-in window opens. Choose email sign-in and use the account above. The window closes and the popup shows the account as signed in.
+3. Open https://www.humblebundle.com/games (or any current bundle under it), https://www.humblebundle.com/store or https://www.humblebundle.com/membership. Owned games are grayed out and wishlisted games are outlined in gold with a gift badge. Humble pages load content as you scroll, and new items are marked as they appear.
+4. "Log out" in the popup clears the token and cached game lists.
+
+PERMISSIONS:
+- identity: launchWebAuthFlow for the foxslash sign-in window only. No getAuthToken or profile access.
+- storage: the foxslash token, cached owned games and wishlist, and cached page config, in local storage only.
+- foxslash.com/api/steamchecker/*: sign-in token exchange and fetching the user's game lists.
+- humblebundle.com: content script that reads game titles and adds CSS classes. Nothing from the page is sent anywhere.
+
+No remote code. The page config fetched from foxslash is JSON data (selectors and style values) validated by the extension; no JS, Wasm or CSS is loaded from the server.

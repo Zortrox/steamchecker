@@ -5,12 +5,12 @@
  *   bun scripts/publish-edge.ts extension-chrome.zip
  *
  * Env: EDGE_PRODUCT_ID, EDGE_CLIENT_ID, EDGE_API_KEY. Optional:
- * EDGE_CERTIFICATION_NOTES (the "Notes for certification" reviewers read,
- * including the test account; kept in a secret so it stays out of the repo)
- * and RELEASE_VERSION, which is added to the top of the notes.
+ * EDGE_TEST_EMAIL and EDGE_TEST_PASSWORD (the reviewer test account, filled
+ * into store-assets/edge-certification-notes.txt) and RELEASE_VERSION.
  * See docs/publishing.md.
  * https://learn.microsoft.com/microsoft-edge/extensions/update/api/using-addons-api
  */
+import { buildEdgeNotes, NOTES_TEMPLATE_PATH } from "./edge-notes.ts";
 import { requireEnv } from "./publish-env.ts";
 
 const zipPath = process.argv[2] ?? "extension-chrome.zip";
@@ -71,6 +71,18 @@ function check(step: string, operation: Operation) {
   }
 }
 
+// Built before uploading so a problem with the notes stops early.
+// Edge asks for certification notes on every submission and may fail ones
+// without them.
+const notes = buildEdgeNotes(await Bun.file(NOTES_TEMPLATE_PATH).text(), {
+  version: process.env.RELEASE_VERSION,
+  email: process.env.EDGE_TEST_EMAIL,
+  password: process.env.EDGE_TEST_PASSWORD,
+});
+if (!process.env.EDGE_TEST_EMAIL || !process.env.EDGE_TEST_PASSWORD) {
+  console.warn("EDGE_TEST_EMAIL or EDGE_TEST_PASSWORD is not set; the notes have no test account.");
+}
+
 console.log(`Uploading ${zipPath} to Edge Add-ons product ${env.EDGE_PRODUCT_ID}`);
 const uploadId = await start(`${base}/draft/package`, {
   method: "POST",
@@ -79,18 +91,6 @@ const uploadId = await start(`${base}/draft/package`, {
 });
 check("Upload", await wait(`${base}/draft/package/operations/${uploadId}`));
 
-// Edge asks for certification notes on every submission and may fail ones
-// without them, so send the full reviewer notes when they're configured.
-const notes = [
-  process.env.RELEASE_VERSION ? `Release ${process.env.RELEASE_VERSION}.` : "",
-  process.env.EDGE_CERTIFICATION_NOTES?.trim() ?? "",
-]
-  .filter(Boolean)
-  .join("\n\n")
-  .slice(0, 2000);
-if (!process.env.EDGE_CERTIFICATION_NOTES) {
-  console.warn("EDGE_CERTIFICATION_NOTES is not set; reviewers only get the version number.");
-}
 const publishId = await start(base, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
